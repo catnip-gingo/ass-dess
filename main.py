@@ -7,6 +7,7 @@ from asteroid import *
 from asteroidfield import *
 from circleshape import *
 from shot import *
+import random
 
 
 
@@ -55,8 +56,8 @@ def main():
             for shot in shots:
                 if obj.collide(shot):
                     log_event("asteroid_shot")
-                    pygame.sprite.Sprite.kill(obj)
                     pygame.sprite.Sprite.kill(shot)
+                    obj.split()
 
 
         for obj in drawable:
